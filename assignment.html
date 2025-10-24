@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Queries Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        pre {
+            background-color: #222;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sample SQL Queries</h1>
+
+    <h2>1. Create Table</h2>
+    <pre>
+CREATE TABLE Students (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    age INT,
+    grade VARCHAR(10)
+);
+    </pre>
+
+    <h2>2. Insert Data</h2>
+    <pre>
+INSERT INTO Students (id, name, age, grade)
+VALUES (1, 'John Doe', 20, 'A'),
+       (2, 'Jane Smith', 21, 'B'),
+       (3, 'Alice Johnson', 19, 'A');
+    </pre>
+
+    <h2>3. Select Query</h2>
+    <pre>
+SELECT * FROM Students;
+
+SELECT name, grade FROM Students WHERE age &gt; 20;
+    </pre>
+
+    <h2>4. Update Query</h2>
+    <pre>
+UPDATE Students
+SET grade = 'A+'
+WHERE id = 2;
+    </pre>
+
+    <h2>5. Delete Query</h2>
+    <pre>
+DELETE FROM Students
+WHERE id = 3;
+    </pre>
+</body>
+</html>
