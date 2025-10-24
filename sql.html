@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Queries Assignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        pre {
+            background-color: #222;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>SQL Queries Assignment</h1>
+
+    <h2>1. Create Table</h2>
+    <pre>
+CREATE TABLE Students (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    age INT,
+    grade VARCHAR(10)
+);
+    </pre>
+
+    <h2>2. Insert Data</h2>
+    <pre>
+INSERT INTO Students (id, name, age, grade)
+VALUES (1, 'John Doe', 20, 'A'),
+       (2, 'Jane Smith', 21, 'B'),
+       (3, 'Alice Johnson', 19, 'A');
+    </pre>
+
+    <h2>3. Select Queries</h2>
+    <pre>
+-- Select all records
+SELECT * FROM Students;
+
+-- Select specific columns
+SELECT name, grade FROM Students;
+
+-- Filter with WHERE
+SELECT * FROM Students WHERE age &gt; 20;
+
+-- Order results
+SELECT * FROM Students ORDER BY name ASC;
+    </pre>
+
+    <h2>4. Update Queries</h2>
+    <pre>
+-- Update a single record
+UPDATE Students
+SET grade = 'A+'
+WHERE id = 2;
+
+-- Update multiple records
+UPDATE Students
+SET grade = 'B'
+WHERE age &gt; 20;
+    </pre>
+
+    <h2>5. Delete Queries</h2>
+    <pre>
+-- Delete one record
+DELETE FROM Students
+WHERE id = 3;
+
+-- Delete all records (use carefully!)
+DELETE FROM Students;
+    </pre>
+
+    <h2>6. Aggregate Functions</h2>
+    <pre>
+-- Count total students
+SELECT COUNT(*) FROM Students;
+
+-- Average age
+SELECT AVG(age) FROM Students;
+
+-- Maximum age
+SELECT MAX(age) FROM Students;
+
+-- Minimum age
+SELECT MIN(age) FROM Students;
+    </pre>
+
+    <h2>7. Group By</h2>
+    <pre>
+-- Count students by grade
+SELECT grade, COUNT(*) FROM Students
+GROUP BY grade;
+    </pre>
+
+    <h2>8. Joins (example)</h2>
+    <pre>
+CREATE TABLE Courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(50)
+);
+
+-- Join example
+SELECT Students.name, Courses.course_name
+FROM Students
+JOIN Enrollments ON Students.id = Enrollments.student_id
+JOIN Courses ON Enrollments.course_id = Courses.course_id;
+    </pre>
+</body>
+</html>
